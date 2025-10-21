@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  postgres_ekamay:
+    image: postgres:15
+    container_name: postgres_ekamay
+    env_file:
+      - .env
+    ports:
+      - "22034:5432"   # contoh jika NIM kamu berakhir dengan 123
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - db_network
+
+  pgadmin_ekamay:
+    image: dpage/pgadmin4
+    container_name: pgadmin_ekamay
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ekamay.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "44034:80"
+    depends_on:
+      - postgres_ekamay
+    networks:
+      - db_network
+
+networks:
+  db_network:
+    driver: bridge
